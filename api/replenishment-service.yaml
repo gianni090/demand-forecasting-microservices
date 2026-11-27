@@ -1,3 +1,4 @@
+# расчёт объёма закупки и закрепление рекомендации за заказом
 openapi: "3.0.3"
 info:
   title: "replenishment-service"

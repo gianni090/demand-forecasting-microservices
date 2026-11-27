@@ -1,3 +1,4 @@
+# оформление и отмена заказов, проверка их статуса.
 openapi: "3.0.3"
 info:
   title: "procurement-service"
