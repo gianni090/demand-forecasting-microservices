@@ -50,8 +50,12 @@ class Operation:
         return "public" in self.spec["tags"]
 
     @property
+    def _success_response_key(self) -> str | int:
+        return next(code for code in self.spec["responses"] if 200 <= int(code) < 300)
+
+    @property
     def success_status(self) -> int:
-        return next(int(code) for code in self.spec["responses"] if 200 <= int(code) < 300)
+        return int(self._success_response_key)
 
     def resolve(self, node: dict) -> dict:
         if "$ref" not in node:
@@ -72,7 +76,7 @@ class Operation:
             raise Problem(422, "VALIDATION_ERROR", message)
 
     def response_schema(self) -> dict:
-        response = self.spec["responses"][self.success_status]
+        response = self.spec["responses"][self._success_response_key]
         return self.resolve(response)["content"]["application/json"]["schema"]
 
 

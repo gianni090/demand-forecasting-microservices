@@ -22,7 +22,7 @@ paths:
         - {"$ref": "#/components/parameters/CorrelationId"}
         - {"$ref": "#/components/parameters/IdempotencyKey"}
       responses:
-        201:
+        "201":
           description: "Успешный результат"
           headers:
             X-Correlation-Id:
@@ -44,14 +44,14 @@ paths:
                 arrivalDate: "2026-11-09"
                 validUntil: "2026-11-09T00:00:00Z"
                 status: "READY"
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
       requestBody:
         required: true
         content:
@@ -78,7 +78,7 @@ paths:
           description: "Число записей на странице, максимум 100."
           schema: {"type": "integer", "example": 20, "minimum": 1, "maximum": 100, "default": 20}
       responses:
-        200:
+        "200":
           description: "Успешный результат"
           headers:
             X-Correlation-Id:
@@ -105,14 +105,14 @@ paths:
                 page: 1
                 size: 20
                 total: 1
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
   "/api/v1/recommendations/{recommendationId}":
     get:
       tags: ["public"]
@@ -129,7 +129,7 @@ paths:
           schema:
             {"type": "string", "example": "c1b275fe-ab44-51ca-b101-a16be786abd0", "format": "uuid"}
       responses:
-        200:
+        "200":
           description: "Успешный результат"
           headers:
             X-Correlation-Id:
@@ -151,14 +151,14 @@ paths:
                 arrivalDate: "2026-11-09"
                 validUntil: "2026-11-09T00:00:00Z"
                 status: "READY"
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
   "/internal/v1/recommendations/{recommendationId}/claim":
     post:
       tags: ["internal"]
@@ -176,7 +176,7 @@ paths:
             {"type": "string", "example": "c1b275fe-ab44-51ca-b101-a16be786abd0", "format": "uuid"}
         - {"$ref": "#/components/parameters/IdempotencyKey"}
       responses:
-        200:
+        "200":
           description: "Успешный результат"
           headers:
             X-Correlation-Id:
@@ -199,14 +199,14 @@ paths:
                 validUntil: "2026-11-09T00:00:00Z"
                 status: "CLAIMED"
                 claimedBy: "78827a78-e82a-5f56-ab94-e05094331891"
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
       servers: [{"url": "http://replenishment-service:8000", "description": "Только закрытая сеть"}]
       requestBody:
         required: true
@@ -231,7 +231,7 @@ paths:
             {"type": "string", "example": "c1b275fe-ab44-51ca-b101-a16be786abd0", "format": "uuid"}
         - {"$ref": "#/components/parameters/IdempotencyKey"}
       responses:
-        200:
+        "200":
           description: "Успешный результат"
           headers:
             X-Correlation-Id:
@@ -253,14 +253,14 @@ paths:
                 arrivalDate: "2026-11-09"
                 validUntil: "2026-11-09T00:00:00Z"
                 status: "READY"
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
       servers: [{"url": "http://replenishment-service:8000", "description": "Только закрытая сеть"}]
       requestBody:
         required: true

@@ -22,7 +22,7 @@ paths:
         - {"$ref": "#/components/parameters/CorrelationId"}
         - {"$ref": "#/components/parameters/IdempotencyKey"}
       responses:
-        202:
+        "202":
           description: "Задание принято"
           headers:
             X-Correlation-Id:
@@ -36,14 +36,14 @@ paths:
                 id: "3f85a61b-f9af-5758-8285-be0cad78d7a5"
                 status: "PENDING"
                 createdAt: "2026-11-02T09:00:00Z"
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
       requestBody:
         required: true
         description: "Пример CSV: invoiceId,productId,quantity,soldAt,unitPrice; INV-1,SKU-001,2,2026-10-26T10:00:00Z,100.00"
@@ -73,7 +73,7 @@ paths:
           schema:
             {"type": "string", "example": "3f85a61b-f9af-5758-8285-be0cad78d7a5", "format": "uuid"}
       responses:
-        200:
+        "200":
           description: "Успешный результат"
           headers:
             X-Correlation-Id:
@@ -87,14 +87,14 @@ paths:
                 id: "3f85a61b-f9af-5758-8285-be0cad78d7a5"
                 status: "COMPLETED"
                 createdAt: "2026-11-02T09:00:00Z"
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
   "/internal/v1/sales/weekly":
     get:
       tags: ["internal"]
@@ -140,7 +140,7 @@ paths:
           description: "Число записей на странице, максимум 100."
           schema: {"type": "integer", "example": 20, "minimum": 1, "maximum": 100, "default": 20}
       responses:
-        200:
+        "200":
           description: "Успешный результат"
           headers:
             X-Correlation-Id:
@@ -167,14 +167,14 @@ paths:
                 page: 1
                 size: 20
                 total: 8
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
       servers: [{"url": "http://sales-service:8000", "description": "Только закрытая сеть"}]
 components:
   securitySchemes: {"bearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}}

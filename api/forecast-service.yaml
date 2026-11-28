@@ -22,7 +22,7 @@ paths:
         - {"$ref": "#/components/parameters/CorrelationId"}
         - {"$ref": "#/components/parameters/IdempotencyKey"}
       responses:
-        202:
+        "202":
           description: "Задание принято"
           headers:
             X-Correlation-Id:
@@ -37,14 +37,14 @@ paths:
                 productId: "SKU-001"
                 status: "PENDING"
                 createdAt: "2026-11-02T09:00:00Z"
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
       requestBody:
         required: true
         content:
@@ -72,7 +72,7 @@ paths:
           schema:
             {"type": "string", "example": "70b26f49-f426-533f-99b6-1a24a0f6669b", "format": "uuid"}
       responses:
-        200:
+        "200":
           description: "Успешный результат"
           headers:
             X-Correlation-Id:
@@ -87,14 +87,14 @@ paths:
                 productId: "SKU-001"
                 status: "PENDING"
                 createdAt: "2026-11-02T09:00:00Z"
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
   "/internal/v1/forecasts/{forecastId}":
     get:
       tags: ["internal"]
@@ -111,7 +111,7 @@ paths:
           schema:
             {"type": "string", "example": "5339aa45-95f2-590a-8606-b1a73e72baba", "format": "uuid"}
       responses:
-        200:
+        "200":
           description: "Успешный результат"
           headers:
             X-Correlation-Id:
@@ -134,14 +134,14 @@ paths:
                 demandP50: 26
                 demandP90: 40
                 createdAt: "2026-11-02T09:00:00Z"
-        400: {"$ref": "#/components/responses/Error400"}
-        401: {"$ref": "#/components/responses/Error401"}
-        403: {"$ref": "#/components/responses/Error403"}
-        404: {"$ref": "#/components/responses/Error404"}
-        409: {"$ref": "#/components/responses/Error409"}
-        422: {"$ref": "#/components/responses/Error422"}
-        429: {"$ref": "#/components/responses/Error429"}
-        503: {"$ref": "#/components/responses/Error503"}
+        "400": {"$ref": "#/components/responses/Error400"}
+        "401": {"$ref": "#/components/responses/Error401"}
+        "403": {"$ref": "#/components/responses/Error403"}
+        "404": {"$ref": "#/components/responses/Error404"}
+        "409": {"$ref": "#/components/responses/Error409"}
+        "422": {"$ref": "#/components/responses/Error422"}
+        "429": {"$ref": "#/components/responses/Error429"}
+        "503": {"$ref": "#/components/responses/Error503"}
       servers: [{"url": "http://forecast-service:8000", "description": "Только закрытая сеть"}]
 components:
   securitySchemes: {"bearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}}
